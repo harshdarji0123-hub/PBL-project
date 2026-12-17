@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Food Waste Prediction — System Diagrams</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#1b5e20;--gm:#2e7d32;--gl:#4caf50;--gp:#e8f5e9;--w:#fff;--t:#1a2e1a;--m:#57606a;--b:#c8e6c9;--r:10px}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#f4f8f4;color:var(--t);padding:2rem 1rem 3rem}
+h1{text-align:center;font-size:1.6rem;color:var(--g);margin-bottom:.3rem}
+.subtitle{text-align:center;color:var(--m);font-size:.9rem;margin-bottom:2.5rem}
+.section{max-width:960px;margin:0 auto 3rem}
+.section h2{font-size:1.1rem;font-weight:700;color:var(--g);border-left:4px solid var(--gl);padding-left:.6rem;margin-bottom:1.2rem}
+.card{background:var(--w);border:1px solid var(--b);border-radius:var(--r);padding:1.5rem;box-shadow:0 2px 8px rgba(27,94,32,.08)}
+
+/* ── Diagram 1: System Architecture ── */
+.arch{display:flex;gap:0;align-items:stretch;border:2px solid var(--b);border-radius:var(--r);overflow:hidden}
+.arch-layer{flex:1;padding:1rem;border-right:2px dashed var(--b);text-align:center}
+.arch-layer:last-child{border-right:none}
+.arch-layer .l-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.7rem;padding:.3rem .6rem;border-radius:4px;color:var(--w)}
+.arch-layer.l1 .l-title{background:#1b5e20}
+.arch-layer.l2 .l-title{background:#2e7d32}
+.arch-layer.l3 .l-title{background:#388e3c}
+.arch-box{background:var(--gp);border:1px solid var(--b);border-radius:6px;padding:.5rem;font-size:.82rem;margin:.4rem 0;line-height:1.4}
+.arch-arrow{display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--gl);padding:0 .2rem;min-width:28px}
+
+/* ── Diagram 2: Data Flow ── */
+.dfd{display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.dfd-row{display:flex;align-items:center;gap:.6rem;width:100%;justify-content:center;flex-wrap:wrap}
+.dfd-box{background:var(--gp);border:2px solid var(--gl);border-radius:8px;padding:.5rem 1rem;font-size:.85rem;font-weight:600;text-align:center;min-width:140px}
+.dfd-box.ext{background:#e3f2fd;border-color:#1565c0;color:#0d47a1}
+.dfd-box.proc{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
+.dfd-box.store{background:#fff8e1;border-color:#f57f17;color:#e65100;border-style:dashed}
+.dfd-arr{font-size:1.3rem;color:var(--gm);font-weight:bold}
+.dfd-label{font-size:.72rem;color:var(--m);text-align:center;margin-top:-.4rem}
+
+/* ── Diagram 3: Workflow Flowchart ── */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:0}
+.flow-box{padding:.55rem 1.4rem;border-radius:6px;font-size:.85rem;font-weight:600;text-align:center;min-width:260px;border:2px solid}
+.flow-box.start-end{border-radius:30px;background:#1b5e20;border-color:#1b5e20;color:#fff}
+.flow-box.process{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20}
+.flow-box.decision{background:#fff8e1;border-color:#f57f17;color:#e65100;transform:skewX(-6deg)}
+.flow-box.output{background:#e3f2fd;border-color:#1565c0;color:#0d47a1}
+.flow-down{font-size:1.4rem;color:var(--gm);line-height:1.4;font-weight:bold}
+
+/* ── Diagram 4: ML Pipeline ── */
+.pipe{display:flex;align-items:center;gap:0;overflow-x:auto;padding:.5rem 0}
+.pipe-stage{flex:0 0 auto;text-align:center;min-width:110px}
+.pipe-stage .stage-icon{font-size:1.6rem;display:block;margin-bottom:.3rem}
+.pipe-stage .stage-name{font-size:.78rem;font-weight:700;color:var(--g);margin-bottom:.3rem}
+.pipe-stage .stage-detail{font-size:.7rem;color:var(--m);line-height:1.4}
+.pipe-stage .stage-box{background:var(--gp);border:1.5px solid var(--b);border-radius:8px;padding:.5rem .4rem;margin:0 .2rem}
+.pipe-arr{font-size:1.5rem;color:var(--gl);font-weight:bold;padding:0 .3rem;flex:0 0 auto;align-self:center;margin-top:-8px}
+
+footer{text-align:center;color:var(--m);font-size:.75rem;border-top:1px solid var(--b);padding-top:1rem;margin-top:1rem;max-width:960px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+
+<h1>Food Waste Prediction System — System Diagrams</h1>
+<p class="subtitle">AI/ML Internship Project &nbsp;|&nbsp; B.Tech IT &nbsp;|&nbsp; Based on actual project implementation</p>
+
+<!-- ══ DIAGRAM 1: SYSTEM ARCHITECTURE ══════════════════════════════════════ -->
+<div class="section">
+  <h2>Diagram 1 — System Architecture (3-Layer)</h2>
+  <div class="card">
+    <div class="arch">
+      <div class="arch-layer l1">
+        <div class="l-title">Layer 1 — Frontend</div>
+        <div class="arch-box">🌐 Web Browser</div>
+        <div class="arch-box">templates/index.html<br><small>HTML + CSS + JavaScript</small></div>
+        <div class="arch-box">Chart.js Charts<br><small>4 analytics charts</small></div>
+        <div class="arch-box">fetch() → POST /predict<br><small>Async AJAX call</small></div>
+        <div class="arch-box">streamlit_app.py<br><small>Alternative Streamlit UI</small></div>
+      </div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-layer l2">
+        <div class="l-title">Layer 2 — Backend (Flask)</div>
+        <div class="arch-box">app.py — Flask Server<br><small>Port 5000</small></div>
+        <div class="arch-box">GET /<br><small>Serves index.html</small></div>
+        <div class="arch-box">GET /api/status<br><small>JSON health check</small></div>
+        <div class="arch-box">POST /predict<br><small>Accepts JSON → returns prediction</small></div>
+        <div class="arch-box">joblib.load()<br><small>Loads pipeline at startup</small></div>
+      </div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-layer l3">
+        <div class="l-title">Layer 3 — ML Model</div>
+        <div class="arch-box">models/best_pipeline.pkl<br><small>Saved sklearn Pipeline</small></div>
+        <div class="arch-box">ColumnTransformer<br><small>Preprocessing</small></div>
+        <div class="arch-box">SimpleImputer<br>StandardScaler<br>OneHotEncoder</div>
+        <div class="arch-box">LinearRegression<br><small>R²=0.5242, MAE=8.55 kg</small></div>
+        <div class="arch-box">dataset/food_waste.csv<br><small>1,000 rows × 9 cols</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DIAGRAM 2: DATA FLOW DIAGRAM ════════════════════════════════════════ -->
+<div class="section">
+  <h2>Diagram 2 — Data Flow Diagram (DFD)</h2>
+  <div class="card">
+    <div class="dfd">
+
+      <div class="dfd-row">
+        <div class="dfd-box ext">👤 User</div>
+      </div>
+      <div class="dfd-arr">↓ enters 7 inputs</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box proc">📋 Input Form<br>(index.html)</div>
+      </div>
+      <div class="dfd-arr">↓ JSON payload via fetch()</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box proc">🔀 Flask /predict route<br>(app.py)</div>
+        <div class="dfd-arr">←</div>
+        <div class="dfd-box store">🗄️ best_pipeline.pkl<br>(loaded at startup)</div>
+      </div>
+      <div class="dfd-label">validates fields → builds pd.DataFrame → calls pipeline.predict()</div>
+      <div class="dfd-arr">↓</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box proc">⚙️ Preprocessing Pipeline<br>Impute → Scale → Encode</div>
+      </div>
+      <div class="dfd-arr">↓ transformed feature matrix</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box proc">🤖 Linear Regression Model<br>y = b0 + b1*x1 + ... + bn*xn</div>
+      </div>
+      <div class="dfd-arr">↓ predicted_food_waste_kg</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box proc">📤 Flask returns JSON<br>{"predicted_food_waste_kg": X}</div>
+      </div>
+      <div class="dfd-arr">↓ JavaScript displays result</div>
+
+      <div class="dfd-row">
+        <div class="dfd-box ext">📊 Result Panel<br>Waste kg | % | Verdict</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ DIAGRAM 3: PROJECT WORKFLOW FLOWCHART ════════════════════════════════ -->
+<div class="section">
+  <h2>Diagram 3 — Project Workflow / Flowchart</h2>
+  <div class="card">
+    <div class="flow">
+
+      <div class="flow-step">
+        <div class="flow-box start-end">START</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Load dataset/food_waste.csv (1,000 rows, 9 cols)</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">EDA: Check shape, missing values, duplicates, stats</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Remove Food_Consumed_kg (data leakage)</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Define Features (7) and Target (Food_Waste_kg)</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Split: 800 rows training | 200 rows testing (random_state=42)</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Build sklearn Pipeline: SimpleImputer → StandardScaler → OneHotEncoder</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Train Linear Regression + Decision Tree on X_train</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Evaluate on X_test: MAE, RMSE, R²</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box decision">Linear Regression R²=0.52 &gt; Decision Tree R²=0.14?</div>
+        <div class="flow-down">↓ YES</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Save best_pipeline.pkl using joblib.dump()</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">Flask loads pipeline at startup (joblib.load)</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">User opens http://localhost:5000 — fills form</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">JavaScript sends POST /predict with JSON inputs</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box decision">All 7 required fields present?</div>
+        <div class="flow-down">↓ YES &nbsp;&nbsp;&nbsp;&nbsp; NO → 400 Error</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box process">pipeline.predict(input_df) → predicted_food_waste_kg</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box output">Display: Predicted kg | Waste % | Colour verdict</div>
+        <div class="flow-down">↓</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-box start-end">END</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ DIAGRAM 4: ML PIPELINE DIAGRAM ══════════════════════════════════════ -->
+<div class="section">
+  <h2>Diagram 4 — Machine Learning Pipeline</h2>
+  <div class="card">
+    <div class="pipe">
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">📂</span>
+          <div class="stage-name">Raw Input</div>
+          <div class="stage-detail">pd.DataFrame<br>7 columns<br>1 row (predict)<br>800 rows (train)</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">🔧</span>
+          <div class="stage-name">SimpleImputer</div>
+          <div class="stage-detail">Numeric: median<br>Categorical: mode<br>Fills NaN values<br>(0 found in dataset)</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">⚖️</span>
+          <div class="stage-name">StandardScaler</div>
+          <div class="stage-detail">Numeric cols only<br>z = (x − μ) / σ<br>mean = 0, std = 1<br>5 numeric cols</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">🔢</span>
+          <div class="stage-name">OneHotEncoder</div>
+          <div class="stage-detail">Categorical cols<br>Food_Category → 5<br>Day_of_Week → 7<br>handle_unknown='ignore'</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">🔀</span>
+          <div class="stage-name">ColumnTransformer</div>
+          <div class="stage-detail">Combines numeric<br>and categorical<br>output into one<br>feature matrix</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">🤖</span>
+          <div class="stage-name">LinearRegression</div>
+          <div class="stage-detail">y = b0+b1*x1+…<br>OLS solver<br>R²=0.5242<br>MAE=8.55 kg</div>
+        </div>
+      </div>
+      <div class="pipe-arr">→</div>
+
+      <div class="pipe-stage">
+        <div class="stage-box">
+          <span class="stage-icon">📊</span>
+          <div class="stage-name">Output</div>
+          <div class="stage-detail">Predicted<br>Food_Waste_kg<br>in kilograms<br>(float)</div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:#57606a;margin-top:1rem">
+      The entire pipeline is saved as <strong>models/best_pipeline.pkl</strong> using Joblib.
+      At prediction time, only <code>pipeline.predict(input_df)</code> is called — all steps run automatically.
+    </p>
+  </div>
+</div>
+
+<footer>
+  Food Waste Prediction System — System Diagrams &nbsp;|&nbsp; AI/ML Internship Project &nbsp;|&nbsp;
+  All diagrams based on actual project implementation
+</footer>
+
+</body>
+</html>
